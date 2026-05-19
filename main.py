@@ -1,13 +1,13 @@
 def leer_fasta(ruta_archivo):
     """
-    Lee un archivo FASTA y devuelve las secuencias de ADN.
+    Lee un archivo FASTA y devuelve un diccionario con las secuencias de ADN.
 
     Args:
-        ruta_archivo (str): Ruta del archivo FASTA que se desea leer.
+        ruta_archivo (str): Nombre o ruta del archivo FASTA a leer.
 
     Returns:
-        dict: Diccionario donde las claves son los identificadores de las
-        secuencias y los valores son las secuencias de ADN.
+        dict: Diccionario donde cada clave es el identificador de una secuencia
+        y cada valor es la secuencia de ADN como cadena de texto.
     """
     secuencias = {}
     id_actual = None
@@ -50,6 +50,9 @@ def calcular_gc(secuencia):
 def main():
     """
     Coordina el flujo principal del programa.
+
+    Lee un archivo FASTA con una o más secuencias, calcula el contenido
+    de GC de cada una e imprime los resultados en pantalla.
     """
     ruta_archivo = "secuencia.fasta"
     secuencias = leer_fasta(ruta_archivo)
